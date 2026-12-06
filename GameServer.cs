@@ -387,10 +387,23 @@ public sealed class GameServer
             Seed = room.Seed,
         };
 
+        List<PlayerInfo> players = new List<PlayerInfo>();
+        List<ClientSession> ordered = new List<ClientSession>(members);
+        ordered.Sort((a, b) =>
+        {
+            int ah = a.PlayerId == room.HostId ? 0 : 1;
+            int bh = b.PlayerId == room.HostId ? 0 : 1;
+            return ah.CompareTo(bh);
+        });
+        foreach (ClientSession member in ordered)
+        {
+            players.Add(ToPlayerInfo(member, room));
+        }
+
         foreach (ClientSession member in members)
         {
             BattleStart copy = start.Clone();
-            copy.Players.Add(ToPlayerInfo(member, room));
+            copy.Players.AddRange(players);
             await Send(member, new ServerMessage { BattleStart = copy }, cancellationToken);
         }
 
