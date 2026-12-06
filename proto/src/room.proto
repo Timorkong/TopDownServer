@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package topdown.room;
+
+option csharp_namespace = "TopDown.Proto";
+
+enum RoomState {
+  Waiting = 0;
+  Starting = 1;
+  InBattle = 2;
+}
+
+message PlayerInfo {
+  string player_id = 1;
+  string display_name = 2;
+  bool ready = 3;
+  bool host = 4;
+}
+
+message RoomInfo {
+  string room_id = 1;
+  string name = 2;
+  RoomState state = 3;
+  repeated PlayerInfo players = 4;
+  int32 max_players = 5;
+}
+
+message ListRoomsRequest {
+}
+
+message RoomListResponse {
+  repeated RoomInfo rooms = 1;
+}
+
+message CreateRoomRequest {
+  string name = 1;
+  int32 max_players = 2;
+}
+
+message JoinRoomRequest {
+  string room_id = 1;
+}
+
+message LeaveRoomRequest {
+}
+
+message SetReadyRequest {
+  bool ready = 1;
+}
+
+message StartBattleRequest {
+}
+
+message RoomOperationResponse {
+  int32 code = 1;
+  string message = 2;
+  RoomInfo room = 3;
+}
+
+message RoomStatePush {
+  RoomInfo room = 1;
+}
+
+message BattleStart {
+  string room_id = 1;
+  int32 seed = 2;
+  repeated PlayerInfo players = 3;
+}

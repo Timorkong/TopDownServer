@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package topdown.frame;
+
+option csharp_namespace = "TopDown.Proto";
+
+message PlayerFrameInput {
+  string player_id = 1;
+  int32 move_x = 2;
+  int32 move_y = 3;
+  bool fire = 4;
+  bool dodge = 5;
+}
+
+message FrameInput {
+  int32 frame = 1;
+  repeated PlayerFrameInput inputs = 2;
+}
+
+message FramePacket {
+  int32 frame = 1;
+  repeated PlayerFrameInput inputs = 2;
+}

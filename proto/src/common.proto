@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package topdown.common;
+
+option csharp_namespace = "TopDown.Proto";
+
+// 通用三维向量（网络传输用，运行时仍用 UnityEngine.Vector3）
+message Vec3 {
+  float x = 1;
+  float y = 2;
+  float z = 3;
+}
+
+// 通用返回结果
+message Result {
+  int32 code = 1;
+  string message = 2;
+}

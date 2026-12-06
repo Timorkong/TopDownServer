@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package topdown.net;
+
+option csharp_namespace = "TopDown.Proto";
+
+import "auth.proto";
+import "room.proto";
+import "frame.proto";
+
+message ErrorMessage {
+  int32 code = 1;
+  string message = 2;
+}
+
+message ClientMessage {
+  oneof payload {
+    topdown.auth.LoginRequest login = 1;
+    topdown.room.ListRoomsRequest list_rooms = 2;
+    topdown.room.CreateRoomRequest create_room = 3;
+    topdown.room.JoinRoomRequest join_room = 4;
+    topdown.room.LeaveRoomRequest leave_room = 5;
+    topdown.room.SetReadyRequest set_ready = 6;
+    topdown.room.StartBattleRequest start_battle = 7;
+    topdown.frame.FrameInput frame_input = 8;
+  }
+}
+
+message ServerMessage {
+  oneof payload {
+    topdown.auth.LoginResponse login = 1;
+    topdown.room.RoomListResponse room_list = 2;
+    topdown.room.RoomOperationResponse room_op = 3;
+    topdown.room.RoomStatePush room_state = 4;
+    topdown.room.BattleStart battle_start = 5;
+    topdown.frame.FramePacket frame = 6;
+    ErrorMessage error = 7;
+  }
+}

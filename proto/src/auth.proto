@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package topdown.auth;
+
+option csharp_namespace = "TopDown.Proto";
+
+message LoginRequest {
+  string nickname = 1;
+  string client_version = 2;
+}
+
+message LoginResponse {
+  int32 code = 1;
+  string player_id = 2;
+  string display_name = 3;
+  string message = 4;
+}
