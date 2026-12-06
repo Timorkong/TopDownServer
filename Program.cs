@@ -34,6 +34,7 @@ app.Map("/ws", async context =>
 });
 
 app.MapGet("/", () => Results.Text("TopDown server OK"));
+app.MapGet("/rooms", () => Results.Json(game.GetRoomsDebug()));
 
 app.MapGet("/config/hero/{id:int}", (int id) =>
 {

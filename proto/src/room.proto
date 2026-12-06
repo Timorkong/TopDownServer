@@ -15,6 +15,7 @@ message PlayerInfo {
   string display_name = 2;
   bool ready = 3;
   bool host = 4;
+  int32 seat = 6;
 }
 
 message RoomInfo {
@@ -23,6 +24,8 @@ message RoomInfo {
   RoomState state = 3;
   repeated PlayerInfo players = 4;
   int32 max_players = 5;
+  string host_id = 6;
+  int64 created_at = 7;
 }
 
 message ListRoomsRequest {
@@ -59,6 +62,10 @@ message RoomOperationResponse {
 
 message RoomStatePush {
   RoomInfo room = 1;
+}
+
+message RoomListPush {
+  repeated RoomInfo rooms = 1;
 }
 
 message BattleStart {

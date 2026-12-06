@@ -24,30 +24,32 @@ namespace TopDown.Proto {
     static RoomReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "Cgpyb29tLnByb3RvEgx0b3Bkb3duLnJvb20iUgoKUGxheWVySW5mbxIRCglw",
+            "Cgpyb29tLnByb3RvEgx0b3Bkb3duLnJvb20iYAoKUGxheWVySW5mbxIRCglw",
             "bGF5ZXJfaWQYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEg0KBXJlYWR5",
-            "GAMgASgIEgwKBGhvc3QYBCABKAgikQEKCFJvb21JbmZvEg8KB3Jvb21faWQY",
-            "ASABKAkSDAoEbmFtZRgCIAEoCRImCgVzdGF0ZRgDIAEoDjIXLnRvcGRvd24u",
-            "cm9vbS5Sb29tU3RhdGUSKQoHcGxheWVycxgEIAMoCzIYLnRvcGRvd24ucm9v",
-            "bS5QbGF5ZXJJbmZvEhMKC21heF9wbGF5ZXJzGAUgASgFIhIKEExpc3RSb29t",
-            "c1JlcXVlc3QiOQoQUm9vbUxpc3RSZXNwb25zZRIlCgVyb29tcxgBIAMoCzIW",
-            "LnRvcGRvd24ucm9vbS5Sb29tSW5mbyI2ChFDcmVhdGVSb29tUmVxdWVzdBIM",
-            "CgRuYW1lGAEgASgJEhMKC21heF9wbGF5ZXJzGAIgASgFIiIKD0pvaW5Sb29t",
-            "UmVxdWVzdBIPCgdyb29tX2lkGAEgASgJIhIKEExlYXZlUm9vbVJlcXVlc3Qi",
-            "IAoPU2V0UmVhZHlSZXF1ZXN0Eg0KBXJlYWR5GAEgASgIIhQKElN0YXJ0QmF0",
-            "dGxlUmVxdWVzdCJcChVSb29tT3BlcmF0aW9uUmVzcG9uc2USDAoEY29kZRgB",
-            "IAEoBRIPCgdtZXNzYWdlGAIgASgJEiQKBHJvb20YAyABKAsyFi50b3Bkb3du",
-            "LnJvb20uUm9vbUluZm8iNQoNUm9vbVN0YXRlUHVzaBIkCgRyb29tGAEgASgL",
-            "MhYudG9wZG93bi5yb29tLlJvb21JbmZvIlcKC0JhdHRsZVN0YXJ0Eg8KB3Jv",
-            "b21faWQYASABKAkSDAoEc2VlZBgCIAEoBRIpCgdwbGF5ZXJzGAMgAygLMhgu",
-            "dG9wZG93bi5yb29tLlBsYXllckluZm8qNAoJUm9vbVN0YXRlEgsKB1dhaXRp",
-            "bmcQABIMCghTdGFydGluZxABEgwKCEluQmF0dGxlEAJCEKoCDVRvcERvd24u",
-            "UHJvdG9iBnByb3RvMw=="));
+            "GAMgASgIEgwKBGhvc3QYBCABKAgSDAoEc2VhdBgGIAEoBSK2AQoIUm9vbUlu",
+            "Zm8SDwoHcm9vbV9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEiYKBXN0YXRlGAMg",
+            "ASgOMhcudG9wZG93bi5yb29tLlJvb21TdGF0ZRIpCgdwbGF5ZXJzGAQgAygL",
+            "MhgudG9wZG93bi5yb29tLlBsYXllckluZm8SEwoLbWF4X3BsYXllcnMYBSAB",
+            "KAUSDwoHaG9zdF9pZBgGIAEoCRISCgpjcmVhdGVkX2F0GAcgASgDIhIKEExp",
+            "c3RSb29tc1JlcXVlc3QiOQoQUm9vbUxpc3RSZXNwb25zZRIlCgVyb29tcxgB",
+            "IAMoCzIWLnRvcGRvd24ucm9vbS5Sb29tSW5mbyI2ChFDcmVhdGVSb29tUmVx",
+            "dWVzdBIMCgRuYW1lGAEgASgJEhMKC21heF9wbGF5ZXJzGAIgASgFIiIKD0pv",
+            "aW5Sb29tUmVxdWVzdBIPCgdyb29tX2lkGAEgASgJIhIKEExlYXZlUm9vbVJl",
+            "cXVlc3QiIAoPU2V0UmVhZHlSZXF1ZXN0Eg0KBXJlYWR5GAEgASgIIhQKElN0",
+            "YXJ0QmF0dGxlUmVxdWVzdCJcChVSb29tT3BlcmF0aW9uUmVzcG9uc2USDAoE",
+            "Y29kZRgBIAEoBRIPCgdtZXNzYWdlGAIgASgJEiQKBHJvb20YAyABKAsyFi50",
+            "b3Bkb3duLnJvb20uUm9vbUluZm8iNQoNUm9vbVN0YXRlUHVzaBIkCgRyb29t",
+            "GAEgASgLMhYudG9wZG93bi5yb29tLlJvb21JbmZvIjUKDFJvb21MaXN0UHVz",
+            "aBIlCgVyb29tcxgBIAMoCzIWLnRvcGRvd24ucm9vbS5Sb29tSW5mbyJXCgtC",
+            "YXR0bGVTdGFydBIPCgdyb29tX2lkGAEgASgJEgwKBHNlZWQYAiABKAUSKQoH",
+            "cGxheWVycxgDIAMoCzIYLnRvcGRvd24ucm9vbS5QbGF5ZXJJbmZvKjQKCVJv",
+            "b21TdGF0ZRILCgdXYWl0aW5nEAASDAoIU3RhcnRpbmcQARIMCghJbkJhdHRs",
+            "ZRACQhCqAg1Ub3BEb3duLlByb3RvYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::TopDown.Proto.RoomState), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.PlayerInfo), global::TopDown.Proto.PlayerInfo.Parser, new[]{ "PlayerId", "DisplayName", "Ready", "Host" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.RoomInfo), global::TopDown.Proto.RoomInfo.Parser, new[]{ "RoomId", "Name", "State", "Players", "MaxPlayers" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.PlayerInfo), global::TopDown.Proto.PlayerInfo.Parser, new[]{ "PlayerId", "DisplayName", "Ready", "Host", "Seat" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.RoomInfo), global::TopDown.Proto.RoomInfo.Parser, new[]{ "RoomId", "Name", "State", "Players", "MaxPlayers", "HostId", "CreatedAt" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.ListRoomsRequest), global::TopDown.Proto.ListRoomsRequest.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.RoomListResponse), global::TopDown.Proto.RoomListResponse.Parser, new[]{ "Rooms" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.CreateRoomRequest), global::TopDown.Proto.CreateRoomRequest.Parser, new[]{ "Name", "MaxPlayers" }, null, null, null, null),
@@ -57,6 +59,7 @@ namespace TopDown.Proto {
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.StartBattleRequest), global::TopDown.Proto.StartBattleRequest.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.RoomOperationResponse), global::TopDown.Proto.RoomOperationResponse.Parser, new[]{ "Code", "Message", "Room" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.RoomStatePush), global::TopDown.Proto.RoomStatePush.Parser, new[]{ "Room" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.RoomListPush), global::TopDown.Proto.RoomListPush.Parser, new[]{ "Rooms" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.BattleStart), global::TopDown.Proto.BattleStart.Parser, new[]{ "RoomId", "Seed", "Players" }, null, null, null, null)
           }));
     }
@@ -111,6 +114,7 @@ namespace TopDown.Proto {
       displayName_ = other.displayName_;
       ready_ = other.ready_;
       host_ = other.host_;
+      seat_ = other.seat_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -168,6 +172,18 @@ namespace TopDown.Proto {
       }
     }
 
+    /// <summary>Field number for the "seat" field.</summary>
+    public const int SeatFieldNumber = 6;
+    private int seat_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int Seat {
+      get { return seat_; }
+      set {
+        seat_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -187,6 +203,7 @@ namespace TopDown.Proto {
       if (DisplayName != other.DisplayName) return false;
       if (Ready != other.Ready) return false;
       if (Host != other.Host) return false;
+      if (Seat != other.Seat) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -198,6 +215,7 @@ namespace TopDown.Proto {
       if (DisplayName.Length != 0) hash ^= DisplayName.GetHashCode();
       if (Ready != false) hash ^= Ready.GetHashCode();
       if (Host != false) hash ^= Host.GetHashCode();
+      if (Seat != 0) hash ^= Seat.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -232,6 +250,10 @@ namespace TopDown.Proto {
         output.WriteRawTag(32);
         output.WriteBool(Host);
       }
+      if (Seat != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(Seat);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -258,6 +280,10 @@ namespace TopDown.Proto {
         output.WriteRawTag(32);
         output.WriteBool(Host);
       }
+      if (Seat != 0) {
+        output.WriteRawTag(48);
+        output.WriteInt32(Seat);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -279,6 +305,9 @@ namespace TopDown.Proto {
       }
       if (Host != false) {
         size += 1 + 1;
+      }
+      if (Seat != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Seat);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -303,6 +332,9 @@ namespace TopDown.Proto {
       }
       if (other.Host != false) {
         Host = other.Host;
+      }
+      if (other.Seat != 0) {
+        Seat = other.Seat;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -335,6 +367,10 @@ namespace TopDown.Proto {
             Host = input.ReadBool();
             break;
           }
+          case 48: {
+            Seat = input.ReadInt32();
+            break;
+          }
         }
       }
     #endif
@@ -364,6 +400,10 @@ namespace TopDown.Proto {
           }
           case 32: {
             Host = input.ReadBool();
+            break;
+          }
+          case 48: {
+            Seat = input.ReadInt32();
             break;
           }
         }
@@ -412,6 +452,8 @@ namespace TopDown.Proto {
       state_ = other.state_;
       players_ = other.players_.Clone();
       maxPlayers_ = other.maxPlayers_;
+      hostId_ = other.hostId_;
+      createdAt_ = other.createdAt_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -480,6 +522,30 @@ namespace TopDown.Proto {
       }
     }
 
+    /// <summary>Field number for the "host_id" field.</summary>
+    public const int HostIdFieldNumber = 6;
+    private string hostId_ = "";
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public string HostId {
+      get { return hostId_; }
+      set {
+        hostId_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "created_at" field.</summary>
+    public const int CreatedAtFieldNumber = 7;
+    private long createdAt_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public long CreatedAt {
+      get { return createdAt_; }
+      set {
+        createdAt_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -500,6 +566,8 @@ namespace TopDown.Proto {
       if (State != other.State) return false;
       if(!players_.Equals(other.players_)) return false;
       if (MaxPlayers != other.MaxPlayers) return false;
+      if (HostId != other.HostId) return false;
+      if (CreatedAt != other.CreatedAt) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -512,6 +580,8 @@ namespace TopDown.Proto {
       if (State != global::TopDown.Proto.RoomState.Waiting) hash ^= State.GetHashCode();
       hash ^= players_.GetHashCode();
       if (MaxPlayers != 0) hash ^= MaxPlayers.GetHashCode();
+      if (HostId.Length != 0) hash ^= HostId.GetHashCode();
+      if (CreatedAt != 0L) hash ^= CreatedAt.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -547,6 +617,14 @@ namespace TopDown.Proto {
         output.WriteRawTag(40);
         output.WriteInt32(MaxPlayers);
       }
+      if (HostId.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(HostId);
+      }
+      if (CreatedAt != 0L) {
+        output.WriteRawTag(56);
+        output.WriteInt64(CreatedAt);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -574,6 +652,14 @@ namespace TopDown.Proto {
         output.WriteRawTag(40);
         output.WriteInt32(MaxPlayers);
       }
+      if (HostId.Length != 0) {
+        output.WriteRawTag(50);
+        output.WriteString(HostId);
+      }
+      if (CreatedAt != 0L) {
+        output.WriteRawTag(56);
+        output.WriteInt64(CreatedAt);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -596,6 +682,12 @@ namespace TopDown.Proto {
       size += players_.CalculateSize(_repeated_players_codec);
       if (MaxPlayers != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(MaxPlayers);
+      }
+      if (HostId.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeStringSize(HostId);
+      }
+      if (CreatedAt != 0L) {
+        size += 1 + pb::CodedOutputStream.ComputeInt64Size(CreatedAt);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -621,6 +713,12 @@ namespace TopDown.Proto {
       players_.Add(other.players_);
       if (other.MaxPlayers != 0) {
         MaxPlayers = other.MaxPlayers;
+      }
+      if (other.HostId.Length != 0) {
+        HostId = other.HostId;
+      }
+      if (other.CreatedAt != 0L) {
+        CreatedAt = other.CreatedAt;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -657,6 +755,14 @@ namespace TopDown.Proto {
             MaxPlayers = input.ReadInt32();
             break;
           }
+          case 50: {
+            HostId = input.ReadString();
+            break;
+          }
+          case 56: {
+            CreatedAt = input.ReadInt64();
+            break;
+          }
         }
       }
     #endif
@@ -690,6 +796,14 @@ namespace TopDown.Proto {
           }
           case 40: {
             MaxPlayers = input.ReadInt32();
+            break;
+          }
+          case 50: {
+            HostId = input.ReadString();
+            break;
+          }
+          case 56: {
+            CreatedAt = input.ReadInt64();
             break;
           }
         }
@@ -2407,6 +2521,184 @@ namespace TopDown.Proto {
 
   }
 
+  public sealed partial class RoomListPush : pb::IMessage<RoomListPush>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<RoomListPush> _parser = new pb::MessageParser<RoomListPush>(() => new RoomListPush());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<RoomListPush> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::TopDown.Proto.RoomReflection.Descriptor.MessageTypes[11]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RoomListPush() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RoomListPush(RoomListPush other) : this() {
+      rooms_ = other.rooms_.Clone();
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public RoomListPush Clone() {
+      return new RoomListPush(this);
+    }
+
+    /// <summary>Field number for the "rooms" field.</summary>
+    public const int RoomsFieldNumber = 1;
+    private static readonly pb::FieldCodec<global::TopDown.Proto.RoomInfo> _repeated_rooms_codec
+        = pb::FieldCodec.ForMessage(10, global::TopDown.Proto.RoomInfo.Parser);
+    private readonly pbc::RepeatedField<global::TopDown.Proto.RoomInfo> rooms_ = new pbc::RepeatedField<global::TopDown.Proto.RoomInfo>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::TopDown.Proto.RoomInfo> Rooms {
+      get { return rooms_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as RoomListPush);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(RoomListPush other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if(!rooms_.Equals(other.rooms_)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      hash ^= rooms_.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      rooms_.WriteTo(output, _repeated_rooms_codec);
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      rooms_.WriteTo(ref output, _repeated_rooms_codec);
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      size += rooms_.CalculateSize(_repeated_rooms_codec);
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(RoomListPush other) {
+      if (other == null) {
+        return;
+      }
+      rooms_.Add(other.rooms_);
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            rooms_.AddEntriesFrom(input, _repeated_rooms_codec);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+        switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            rooms_.AddEntriesFrom(ref input, _repeated_rooms_codec);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
   public sealed partial class BattleStart : pb::IMessage<BattleStart>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -2421,7 +2713,7 @@ namespace TopDown.Proto {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::TopDown.Proto.RoomReflection.Descriptor.MessageTypes[11]; }
+      get { return global::TopDown.Proto.RoomReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

@@ -35,5 +35,6 @@ message ServerMessage {
     topdown.room.BattleStart battle_start = 5;
     topdown.frame.FramePacket frame = 6;
     ErrorMessage error = 7;
+    topdown.room.RoomListPush room_list_push = 8;
   }
 }

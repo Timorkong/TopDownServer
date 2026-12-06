@@ -12,6 +12,7 @@ public sealed class ClientSession
     public string Nickname = string.Empty;
     public string RoomId = string.Empty;
     public bool Ready;
+    public int Seat = -1;
     public readonly SemaphoreSlim SendLock = new SemaphoreSlim(1, 1);
 
     public async Task SendAsync(ServerMessage message, CancellationToken cancellationToken)
@@ -36,6 +37,7 @@ public sealed class Room
     public int MaxPlayers = 4;
     public RoomState State = RoomState.Waiting;
     public string HostId;
+    public long CreatedAt;
     public int Seed;
     public int Frame;
     public readonly List<ClientSession> Members = new List<ClientSession>();
@@ -124,6 +126,8 @@ public sealed class GameServer
 {
     private readonly Dictionary<string, Room> rooms = new Dictionary<string, Room>(StringComparer.OrdinalIgnoreCase);
     private readonly object roomsLock = new object();
+    private readonly HashSet<ClientSession> sessions = new HashSet<ClientSession>();
+    private readonly object sessionsLock = new object();
     private int playerCounter;
 
     public async Task HandleConnection(WebSocket socket, CancellationToken cancellationToken)
@@ -161,7 +165,8 @@ public sealed class GameServer
         }
         finally
         {
-            RemoveFromRoom(session, cancellationToken);
+            await RemoveFromRoomAsync(session, cancellationToken);
+            RemoveSession(session);
             Console.WriteLine("[Server] client disconnected: " + session.PlayerId);
         }
     }
@@ -187,7 +192,7 @@ public sealed class GameServer
                 break;
 
             case ClientMessage.PayloadOneofCase.LeaveRoom:
-                RemoveFromRoom(session, cancellationToken);
+                await RemoveFromRoomAsync(session, cancellationToken);
                 await Send(session, new ServerMessage
                 {
                     RoomOp = new RoomOperationResponse { Code = 0, Message = "left" }
@@ -219,6 +224,7 @@ public sealed class GameServer
             session.PlayerId = "P" + Interlocked.Increment(ref playerCounter);
             string nickname = string.IsNullOrWhiteSpace(request.Nickname) ? "Player" : request.Nickname.Trim();
             session.Nickname = nickname.Length > 16 ? nickname.Substring(0, 16) : nickname;
+            lock (sessionsLock) sessions.Add(session);
             Console.WriteLine("[Server] login " + session.PlayerId + " " + session.Nickname);
         }
 
@@ -251,12 +257,18 @@ public sealed class GameServer
         Room room;
         lock (roomsLock)
         {
+            string roomName = string.IsNullOrWhiteSpace(request.Name)
+                ? session.Nickname + " 的房间"
+                : request.Name.Trim();
+            if (roomName.Length > 20) roomName = roomName.Substring(0, 20);
+
             room = new Room
             {
                 Id = NewRoomId(),
-                Name = string.IsNullOrWhiteSpace(request.Name) ? "Room" : request.Name.Trim(),
-                MaxPlayers = Math.Clamp(request.MaxPlayers <= 0 ? 4 : request.MaxPlayers, 1, 4),
+                Name = roomName,
+                MaxPlayers = 4,
                 HostId = session.PlayerId,
+                CreatedAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
                 Seed = Random.Shared.Next(1, int.MaxValue),
             };
             rooms[room.Id] = room;
@@ -268,6 +280,7 @@ public sealed class GameServer
             RoomOp = new RoomOperationResponse { Code = 0, Message = "created", Room = BuildRoomInfo(room) }
         }, cancellationToken);
         await BroadcastRoom(room, cancellationToken);
+        await BroadcastLobby(cancellationToken);
     }
 
     private async Task JoinRoom(ClientSession session, JoinRoomRequest request, CancellationToken cancellationToken)
@@ -287,26 +300,26 @@ public sealed class GameServer
         Room room;
         lock (roomsLock)
         {
-            if (!rooms.TryGetValue(request.RoomId ?? string.Empty, out room))
-            {
-                SendError(session, 404, "room not found", cancellationToken).GetAwaiter().GetResult();
-                return;
-            }
+            rooms.TryGetValue(request.RoomId ?? string.Empty, out room);
         }
 
+        if (room == null)
+        {
+            await SendError(session, 404, "room not found", cancellationToken);
+            return;
+        }
+
+        string joinError = null;
         lock (room.Sync)
         {
-            if (room.State == RoomState.InBattle)
-            {
-                SendError(session, 409, "battle already started", cancellationToken).GetAwaiter().GetResult();
-                return;
-            }
+            if (room.State == RoomState.InBattle) joinError = "battle already started";
+            else if (room.Members.Count >= room.MaxPlayers || FindFreeSeat(room) < 0) joinError = "room full";
+        }
 
-            if (room.Members.Count >= room.MaxPlayers)
-            {
-                SendError(session, 409, "room full", cancellationToken).GetAwaiter().GetResult();
-                return;
-            }
+        if (joinError != null)
+        {
+            await SendError(session, 409, joinError, cancellationToken);
+            return;
         }
 
         JoinRoomInternal(room, session);
@@ -315,6 +328,7 @@ public sealed class GameServer
             RoomOp = new RoomOperationResponse { Code = 0, Message = "joined", Room = BuildRoomInfo(room) }
         }, cancellationToken);
         await BroadcastRoom(room, cancellationToken);
+        await BroadcastLobby(cancellationToken);
     }
 
     private void JoinRoomInternal(Room room, ClientSession session)
@@ -324,7 +338,22 @@ public sealed class GameServer
             if (!room.Members.Contains(session)) room.Members.Add(session);
             session.RoomId = room.Id;
             session.Ready = false;
+            session.Seat = FindFreeSeat(room);
         }
+    }
+
+    private static int FindFreeSeat(Room room)
+    {
+        for (int seat = 0; seat < room.MaxPlayers; seat++)
+        {
+            bool used = false;
+            foreach (ClientSession member in room.Members)
+            {
+                if (member.Seat == seat) { used = true; break; }
+            }
+            if (!used) return seat;
+        }
+        return -1;
     }
 
     private async Task SetReady(ClientSession session, SetReadyRequest request, CancellationToken cancellationToken)
@@ -342,6 +371,7 @@ public sealed class GameServer
         }
 
         await BroadcastRoom(room, cancellationToken);
+        await BroadcastLobby(cancellationToken);
     }
 
     private async Task StartBattle(ClientSession session, CancellationToken cancellationToken)
@@ -408,6 +438,7 @@ public sealed class GameServer
         }
 
         await BroadcastRoom(room, cancellationToken);
+        await BroadcastLobby(cancellationToken);
         room.Loop = new CancellationTokenSource();
         _ = Task.Run(() => BattleLoop(room, room.Loop.Token));
         Console.WriteLine("[Server] battle started room=" + room.Id + " seed=" + room.Seed);
@@ -459,10 +490,16 @@ public sealed class GameServer
         room.StoreInputs(input.Frame, input.Inputs);
     }
 
-    private void RemoveFromRoom(ClientSession session, CancellationToken cancellationToken)
+    private async Task RemoveFromRoomAsync(ClientSession session, CancellationToken cancellationToken)
     {
         Room room = FindRoom(session);
-        if (room == null) return;
+        if (room == null)
+        {
+            session.RoomId = string.Empty;
+            session.Seat = -1;
+            session.Ready = false;
+            return;
+        }
 
         bool empty;
         lock (room.Sync)
@@ -472,11 +509,17 @@ public sealed class GameServer
 
             if (!empty && room.HostId == session.PlayerId)
             {
-                room.HostId = room.Members[0].PlayerId;
+                ClientSession newHost = room.Members[0];
+                foreach (ClientSession member in room.Members)
+                {
+                    if (member.Seat < newHost.Seat) newHost = member;
+                }
+                room.HostId = newHost.PlayerId;
             }
         }
 
         session.RoomId = string.Empty;
+        session.Seat = -1;
         session.Ready = false;
 
         if (empty)
@@ -488,10 +531,38 @@ public sealed class GameServer
 
             room.Loop?.Cancel();
             room.Loop?.Dispose();
+            Console.WriteLine("[Server] room deleted: " + room.Id);
         }
         else
         {
-            BroadcastRoom(room, cancellationToken).GetAwaiter().GetResult();
+            await BroadcastRoom(room, cancellationToken);
+        }
+
+        await BroadcastLobby(cancellationToken);
+    }
+
+    private void RemoveSession(ClientSession session)
+    {
+        lock (sessionsLock) sessions.Remove(session);
+    }
+
+    private async Task BroadcastLobby(CancellationToken cancellationToken)
+    {
+        RoomListPush push = new RoomListPush();
+        push.Rooms.AddRange(BuildRoomList().Rooms);
+
+        List<ClientSession> targets;
+        lock (sessionsLock) targets = new List<ClientSession>(sessions);
+
+        foreach (ClientSession session in targets)
+        {
+            try
+            {
+                await session.SendAsync(new ServerMessage { RoomListPush = push }, cancellationToken);
+            }
+            catch (Exception)
+            {
+            }
         }
     }
 
@@ -527,7 +598,9 @@ public sealed class GameServer
         RoomListResponse response = new RoomListResponse();
         lock (roomsLock)
         {
-            foreach (Room room in rooms.Values)
+            List<Room> ordered = new List<Room>(rooms.Values);
+            ordered.Sort((a, b) => b.CreatedAt.CompareTo(a.CreatedAt));
+            foreach (Room room in ordered)
             {
                 response.Rooms.Add(BuildRoomInfo(room));
             }
@@ -551,7 +624,10 @@ public sealed class GameServer
             info.Name = room.Name;
             info.State = room.State;
             info.MaxPlayers = room.MaxPlayers;
+            info.HostId = room.HostId;
+            info.CreatedAt = room.CreatedAt;
             members = new List<ClientSession>(room.Members);
+            members.Sort((a, b) => a.Seat.CompareTo(b.Seat));
 
             foreach (ClientSession member in members)
             {
@@ -570,7 +646,45 @@ public sealed class GameServer
             DisplayName = session.Nickname,
             Ready = session.Ready,
             Host = session.PlayerId == room.HostId,
+            Seat = session.Seat,
         };
+    }
+
+    public object GetRoomsDebug()
+    {
+        lock (roomsLock)
+        {
+            List<object> result = new List<object>();
+            foreach (Room room in rooms.Values)
+            {
+                List<object> players = new List<object>();
+                lock (room.Sync)
+                {
+                    foreach (ClientSession member in room.Members)
+                    {
+                        players.Add(new
+                        {
+                            id = member.PlayerId,
+                            name = member.Nickname,
+                            seat = member.Seat,
+                            ready = member.Ready,
+                            host = member.PlayerId == room.HostId,
+                        });
+                    }
+                }
+
+                result.Add(new
+                {
+                    id = room.Id,
+                    name = room.Name,
+                    state = room.State.ToString(),
+                    host = room.HostId,
+                    players,
+                });
+            }
+
+            return result;
+        }
     }
 
     private static string NewRoomId()

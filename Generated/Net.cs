@@ -36,7 +36,7 @@ namespace TopDown.Proto {
             "CzIdLnRvcGRvd24ucm9vbS5TZXRSZWFkeVJlcXVlc3RIABI4CgxzdGFydF9i",
             "YXR0bGUYByABKAsyIC50b3Bkb3duLnJvb20uU3RhcnRCYXR0bGVSZXF1ZXN0",
             "SAASMAoLZnJhbWVfaW5wdXQYCCABKAsyGS50b3Bkb3duLmZyYW1lLkZyYW1l",
-            "SW5wdXRIAEIJCgdwYXlsb2FkIvQCCg1TZXJ2ZXJNZXNzYWdlEiwKBWxvZ2lu",
+            "SW5wdXRIAEIJCgdwYXlsb2FkIqoDCg1TZXJ2ZXJNZXNzYWdlEiwKBWxvZ2lu",
             "GAEgASgLMhsudG9wZG93bi5hdXRoLkxvZ2luUmVzcG9uc2VIABIzCglyb29t",
             "X2xpc3QYAiABKAsyHi50b3Bkb3duLnJvb20uUm9vbUxpc3RSZXNwb25zZUgA",
             "EjYKB3Jvb21fb3AYAyABKAsyIy50b3Bkb3duLnJvb20uUm9vbU9wZXJhdGlv",
@@ -44,14 +44,15 @@ namespace TopDown.Proto {
             "bS5Sb29tU3RhdGVQdXNoSAASMQoMYmF0dGxlX3N0YXJ0GAUgASgLMhkudG9w",
             "ZG93bi5yb29tLkJhdHRsZVN0YXJ0SAASKwoFZnJhbWUYBiABKAsyGi50b3Bk",
             "b3duLmZyYW1lLkZyYW1lUGFja2V0SAASKgoFZXJyb3IYByABKAsyGS50b3Bk",
-            "b3duLm5ldC5FcnJvck1lc3NhZ2VIAEIJCgdwYXlsb2FkQhCqAg1Ub3BEb3du",
-            "LlByb3RvYgZwcm90bzM="));
+            "b3duLm5ldC5FcnJvck1lc3NhZ2VIABI0Cg5yb29tX2xpc3RfcHVzaBgIIAEo",
+            "CzIaLnRvcGRvd24ucm9vbS5Sb29tTGlzdFB1c2hIAEIJCgdwYXlsb2FkQhCq",
+            "Ag1Ub3BEb3duLlByb3RvYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::TopDown.Proto.AuthReflection.Descriptor, global::TopDown.Proto.RoomReflection.Descriptor, global::TopDown.Proto.FrameReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.ErrorMessage), global::TopDown.Proto.ErrorMessage.Parser, new[]{ "Code", "Message" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.ClientMessage), global::TopDown.Proto.ClientMessage.Parser, new[]{ "Login", "ListRooms", "CreateRoom", "JoinRoom", "LeaveRoom", "SetReady", "StartBattle", "FrameInput" }, new[]{ "Payload" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.ServerMessage), global::TopDown.Proto.ServerMessage.Parser, new[]{ "Login", "RoomList", "RoomOp", "RoomState", "BattleStart", "Frame", "Error" }, new[]{ "Payload" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::TopDown.Proto.ServerMessage), global::TopDown.Proto.ServerMessage.Parser, new[]{ "Login", "RoomList", "RoomOp", "RoomState", "BattleStart", "Frame", "Error", "RoomListPush" }, new[]{ "Payload" }, null, null, null)
           }));
     }
     #endregion
@@ -943,6 +944,9 @@ namespace TopDown.Proto {
         case PayloadOneofCase.Error:
           Error = other.Error.Clone();
           break;
+        case PayloadOneofCase.RoomListPush:
+          RoomListPush = other.RoomListPush.Clone();
+          break;
       }
 
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
@@ -1038,6 +1042,18 @@ namespace TopDown.Proto {
       }
     }
 
+    /// <summary>Field number for the "room_list_push" field.</summary>
+    public const int RoomListPushFieldNumber = 8;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::TopDown.Proto.RoomListPush RoomListPush {
+      get { return payloadCase_ == PayloadOneofCase.RoomListPush ? (global::TopDown.Proto.RoomListPush) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.RoomListPush;
+      }
+    }
+
     private object payload_;
     /// <summary>Enum of possible cases for the "payload" oneof.</summary>
     public enum PayloadOneofCase {
@@ -1049,6 +1065,7 @@ namespace TopDown.Proto {
       BattleStart = 5,
       Frame = 6,
       Error = 7,
+      RoomListPush = 8,
     }
     private PayloadOneofCase payloadCase_ = PayloadOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1086,6 +1103,7 @@ namespace TopDown.Proto {
       if (!object.Equals(BattleStart, other.BattleStart)) return false;
       if (!object.Equals(Frame, other.Frame)) return false;
       if (!object.Equals(Error, other.Error)) return false;
+      if (!object.Equals(RoomListPush, other.RoomListPush)) return false;
       if (PayloadCase != other.PayloadCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -1101,6 +1119,7 @@ namespace TopDown.Proto {
       if (payloadCase_ == PayloadOneofCase.BattleStart) hash ^= BattleStart.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.Frame) hash ^= Frame.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.Error) hash ^= Error.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.RoomListPush) hash ^= RoomListPush.GetHashCode();
       hash ^= (int) payloadCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -1148,6 +1167,10 @@ namespace TopDown.Proto {
         output.WriteRawTag(58);
         output.WriteMessage(Error);
       }
+      if (payloadCase_ == PayloadOneofCase.RoomListPush) {
+        output.WriteRawTag(66);
+        output.WriteMessage(RoomListPush);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1186,6 +1209,10 @@ namespace TopDown.Proto {
         output.WriteRawTag(58);
         output.WriteMessage(Error);
       }
+      if (payloadCase_ == PayloadOneofCase.RoomListPush) {
+        output.WriteRawTag(66);
+        output.WriteMessage(RoomListPush);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1216,6 +1243,9 @@ namespace TopDown.Proto {
       }
       if (payloadCase_ == PayloadOneofCase.Error) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Error);
+      }
+      if (payloadCase_ == PayloadOneofCase.RoomListPush) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(RoomListPush);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1271,6 +1301,12 @@ namespace TopDown.Proto {
             Error = new global::TopDown.Proto.ErrorMessage();
           }
           Error.MergeFrom(other.Error);
+          break;
+        case PayloadOneofCase.RoomListPush:
+          if (RoomListPush == null) {
+            RoomListPush = new global::TopDown.Proto.RoomListPush();
+          }
+          RoomListPush.MergeFrom(other.RoomListPush);
           break;
       }
 
@@ -1352,6 +1388,15 @@ namespace TopDown.Proto {
             Error = subBuilder;
             break;
           }
+          case 66: {
+            global::TopDown.Proto.RoomListPush subBuilder = new global::TopDown.Proto.RoomListPush();
+            if (payloadCase_ == PayloadOneofCase.RoomListPush) {
+              subBuilder.MergeFrom(RoomListPush);
+            }
+            input.ReadMessage(subBuilder);
+            RoomListPush = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -1428,6 +1473,15 @@ namespace TopDown.Proto {
             }
             input.ReadMessage(subBuilder);
             Error = subBuilder;
+            break;
+          }
+          case 66: {
+            global::TopDown.Proto.RoomListPush subBuilder = new global::TopDown.Proto.RoomListPush();
+            if (payloadCase_ == PayloadOneofCase.RoomListPush) {
+              subBuilder.MergeFrom(RoomListPush);
+            }
+            input.ReadMessage(subBuilder);
+            RoomListPush = subBuilder;
             break;
           }
         }
