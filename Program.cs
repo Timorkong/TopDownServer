@@ -1,8 +1,14 @@
 using System.Net.WebSockets;
 using TopDown.Server;
 
+int port = 7777;
+if (int.TryParse(Environment.GetEnvironmentVariable("TOP_DOWN_PORT"), out int envPort) && envPort > 0)
+{
+    port = envPort;
+}
+
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.UseUrls("http://0.0.0.0:7777");
+builder.WebHost.UseUrls("http://0.0.0.0:" + port);
 
 var app = builder.Build();
 app.UseWebSockets(new WebSocketOptions
@@ -52,5 +58,5 @@ app.MapGet("/config/gameconst", () =>
         });
 });
 
-Console.WriteLine("[Server] listening on http://0.0.0.0:7777/ws");
+Console.WriteLine("[Server] listening on http://0.0.0.0:" + port + "/ws");
 app.Run();
