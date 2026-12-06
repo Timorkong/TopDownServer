@@ -11,6 +11,8 @@ app.UseWebSockets(new WebSocketOptions
 });
 
 GameServer game = new GameServer();
+ConfigService config = new ConfigService();
+config.Load(Path.Combine(AppContext.BaseDirectory, "Config", "Json"));
 
 app.Map("/ws", async context =>
 {
@@ -26,6 +28,29 @@ app.Map("/ws", async context =>
 });
 
 app.MapGet("/", () => Results.Text("TopDown server OK"));
+
+app.MapGet("/config/hero/{id:int}", (int id) =>
+{
+    cfg.Hero hero = config.GetHero(id);
+    return hero == null
+        ? Results.NotFound()
+        : Results.Json(new { hero.Id, hero.Name, hero.Hp, hero.Atk, hero.MoveSpeed });
+});
+
+app.MapGet("/config/gameconst", () =>
+{
+    cfg.GameConst gameConst = config.GetGameConst();
+    return gameConst == null
+        ? Results.NotFound()
+        : Results.Json(new
+        {
+            gameConst.PlayerMoveSpeed,
+            gameConst.DodgeCooldown,
+            gameConst.FireInterval,
+            gameConst.AimRadius,
+            gameConst.DefaultHeroId,
+        });
+});
 
 Console.WriteLine("[Server] listening on http://0.0.0.0:7777/ws");
 app.Run();

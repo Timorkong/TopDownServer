@@ -21,6 +21,22 @@ dotnet run
 # HTTP 健康检查: http://127.0.0.1:7777/
 ```
 
+## 配置表（Luban）
+
+```bash
+bash Tools/Luban/gen_client.sh
+```
+
+同时写入：
+
+- 服务端：`Generated/Config`（C#）+ `Config/Json`（JSON）
+- 客户端：同级 `../Client/Packages/com.topdown.data/Runtime/Generated` + `../Client/Assets/Data/Table`
+
+服务端启动时由 `ConfigService` 读取 `Config/Json`，可通过 HTTP 验证：
+
+- `GET /config/hero/1001`
+- `GET /config/gameconst`
+
 ## 协议
 
 - `auth.proto`：登录请求/应答（游客身份）

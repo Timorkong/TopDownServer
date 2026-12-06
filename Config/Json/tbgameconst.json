@@ -1,0 +1,9 @@
+[
+  {
+    "player_move_speed": 4.5,
+    "dodge_cooldown": 0.7,
+    "fire_interval": 0.125,
+    "aim_radius": 10,
+    "default_hero_id": 1001
+  }
+]

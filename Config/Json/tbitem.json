@@ -1,0 +1,62 @@
+[
+  {
+    "id": 2001,
+    "name": "突击步枪",
+    "item_type": "weapon",
+    "quality": 3,
+    "atk": 12,
+    "def": 0,
+    "hp_bonus": 0,
+    "icon_path": "Assets/Data/Textures/Icons/weapon_rifle.png",
+    "prefab_path": "Assets/Data/Equipment/2001_rifle/2001_rifle.prefab",
+    "desc": "标准制式步枪"
+  },
+  {
+    "id": 2002,
+    "name": "霰弹枪",
+    "item_type": "weapon",
+    "quality": 2,
+    "atk": 18,
+    "def": 0,
+    "hp_bonus": 0,
+    "icon_path": "Assets/Data/Textures/Icons/weapon_shotgun.png",
+    "prefab_path": "Assets/Data/Equipment/2002_shotgun/2002_shotgun.prefab",
+    "desc": "近距离高伤害"
+  },
+  {
+    "id": 2003,
+    "name": "手枪",
+    "item_type": "weapon",
+    "quality": 1,
+    "atk": 6,
+    "def": 0,
+    "hp_bonus": 0,
+    "icon_path": "Assets/Data/Textures/Icons/weapon_pistol.png",
+    "prefab_path": "Assets/Data/Equipment/2003_pistol/2003_pistol.prefab",
+    "desc": "轻便副武器"
+  },
+  {
+    "id": 3001,
+    "name": "防弹衣",
+    "item_type": "armor",
+    "quality": 2,
+    "atk": 0,
+    "def": 8,
+    "hp_bonus": 20,
+    "icon_path": "Assets/Data/Textures/Icons/armor_vest.png",
+    "prefab_path": "Assets/Data/Equipment/3001_vest/3001_vest.prefab",
+    "desc": "提升防御与生命"
+  },
+  {
+    "id": 3002,
+    "name": "战术头盔",
+    "item_type": "armor",
+    "quality": 1,
+    "atk": 0,
+    "def": 4,
+    "hp_bonus": 10,
+    "icon_path": "Assets/Data/Textures/Icons/armor_helmet.png",
+    "prefab_path": "Assets/Data/Equipment/3002_helmet/3002_helmet.prefab",
+    "desc": "基础防护"
+  }
+]

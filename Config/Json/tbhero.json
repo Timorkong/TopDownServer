@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1001,
+    "name": "突击兵",
+    "hp": 120,
+    "atk": 12,
+    "def": 5,
+    "move_speed": 4.5,
+    "weapon_id": 2001,
+    "prefab_path": "Assets/Data/Character/1001_rifle/1001_rifle.prefab"
+  },
+  {
+    "id": 1002,
+    "name": "重装兵",
+    "hp": 180,
+    "atk": 9,
+    "def": 12,
+    "move_speed": 3.8,
+    "weapon_id": 2002,
+    "prefab_path": "Assets/Data/Character/1002_heavy/1002_heavy.prefab"
+  },
+  {
+    "id": 1003,
+    "name": "侦察兵",
+    "hp": 90,
+    "atk": 15,
+    "def": 3,
+    "move_speed": 5.2,
+    "weapon_id": 2003,
+    "prefab_path": "Assets/Data/Character/1003_scout/1003_scout.prefab"
+  }
+]
